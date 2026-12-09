@@ -791,7 +791,7 @@ function wire() {
     els.sampleBtn.disabled = true;
     try {
       try {
-        await loadVideoSrc('sample.mp4', 'sample', false);
+        await loadVideoSrc('VID-20261209-WA0043.mp4', 'sample', false);
       } catch (err) {
         setStatus('The sample clip could not be loaded.');
         showError('The sample clip did not load. Drop your own clip above and it will work the same way.');
