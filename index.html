@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GreenWave Captions | Auto captions for reels, right in your browser</title>
+<meta name="description" content="Drop a clip, get word-by-word English captions, style them like the big creators, and export the finished video. Runs in your browser. Nothing is uploaded.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Anton&family=Poppins:wght@600;700;800&family=Bebas+Neue&family=Archivo+Black&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c0f0b'/%3E%3Cpath d='M6 20c3 0 3-8 6-8s3 8 6 8 3-8 6-8' stroke='%23c6ff4f' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top">
+    <span class="mark">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 21c3.2 0 3.2-9 6.4-9s3.2 9 6.4 9 3.2-9 6.4-9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+    </span>
+    <span class="brand-text"><strong>GreenWave</strong><em>Captions</em></span>
+  </a>
+  <nav class="nav-links">
+    <a href="#studio">Studio</a>
+    <a href="#how">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn small" href="#studio">Open studio</a>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="pill"><i class="dot"></i> Beta · runs on your device</span>
+      <h1>Captions for your reels,<br><span class="hl">without the typing.</span></h1>
+      <p class="lede">Drop a clip. GreenWave listens to it, cuts the words into word-by-word captions, and lets you style them the way big creators do. Export the finished video or the <code>.srt</code>.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#studio">Try it with a clip</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <ul class="hero-facts">
+        <li><b>No upload</b> your video stays in the tab</li>
+        <li><b>English today</b> Hindi is still in the works</li>
+        <li><b>No login</b> no watermark, no credits</li>
+      </ul>
+    </div>
+
+    <div class="hero-visual">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <video id="heroVideo" src="sample.mp4" muted loop playsinline autoplay preload="auto"></video>
+          <canvas id="heroCanvas"></canvas>
+          <div class="phone-ui">
+            <span class="reel-tag">@greenwavestudio.i</span>
+          </div>
+        </div>
+      </div>
+      <div class="float-card fc1"><span class="fc-dot"></span> word-by-word timing</div>
+      <div class="float-card fc2">.srt ready</div>
+    </div>
+  </section>
+
+  <!-- ================= TRUST STRIP ================= -->
+  <section class="strip">
+    <div class="strip-inner">
+      <span class="strip-a">Built for reels, shorts and talking-head clips</span>
+      <span class="strip-sep"></span>
+      <span>Transcription model runs inside your browser</span>
+      <span class="strip-sep"></span>
+      <span>Free while in beta</span>
+    </div>
+  </section>
+
+  <!-- ================= STUDIO ================= -->
+  <section id="studio" class="studio">
+    <div class="section-head">
+      <h2>The studio</h2>
+      <p>Load a clip, press generate, then tune the captions. Everything below happens in this tab.</p>
+    </div>
+
+    <div class="studio-shell">
+
+      <!-- start card -->
+      <div id="startCard" class="start-card">
+        <label class="drop" id="drop">
+          <input type="file" id="fileInput" accept="video/*" hidden>
+          <span class="drop-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <strong>Drop a clip here</strong>
+          <span class="drop-sub">MP4, MOV or WebM. Under 3 minutes is quickest.</span>
+          <span class="btn">Choose video</span>
+        </label>
+        <div class="start-side">
+          <button class="btn ghost full" id="sampleBtn" type="button">Try the sample clip</button>
+          <p class="tiny">11 seconds of speech, no file needed. Good for seeing how the captions land.</p>
+          <ul class="mini">
+            <li>Word-by-word timing</li>
+            <li>8 caption styles</li>
+            <li>Video + .srt export</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- editor -->
+      <div id="editor" class="editor" hidden>
+        <div class="stage-col">
+          <div class="stage" id="stage">
+            <video id="video" playsinline preload="auto"></video>
+            <canvas id="overlay"></canvas>
+            <button id="playBtn" class="play-btn" type="button" aria-label="Play">
+              <svg viewBox="0 0 24 24" class="ic-play"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+              <svg viewBox="0 0 24 24" class="ic-pause" hidden><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg>
+            </button>
+          </div>
+
+          <div class="transport">
+            <span id="tcNow">0:00.0</span>
+            <input id="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+            <span id="tcEnd">0:00.0</span>
+          </div>
+
+          <div class="timeline" id="timeline" aria-label="Caption timeline"></div>
+
+          <div class="stage-actions">
+            <button id="transcribeBtn" class="btn" type="button">Generate captions</button>
+            <label class="lang-pick">Language
+              <select id="lang">
+                <option value="auto">Auto</option>
+                <option value="en">English</option>
+                <option value="hi">Hindi (beta)</option>
+              </select>
+            </label>
+            <button id="newBtn" class="btn ghost small" type="button">New clip</button>
+          </div>
+          <p class="hint" id="hint">Tip: the first generate downloads the speech model once (about 40 MB), then it is cached.</p>
+        </div>
+
+        <aside class="side">
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="captions" type="button">Captions</button>
+            <button class="tab" data-tab="style" type="button">Style</button>
+            <button class="tab" data-tab="export" type="button">Export</button>
+          </div>
+
+          <div class="tab-body">
+            <!-- captions -->
+            <div class="panel" data-panel="captions">
+              <div class="cap-tools">
+                <span id="capCount">No captions yet</span>
+                <button id="addLine" class="mini-btn" type="button">+ Add line</button>
+              </div>
+              <div class="cap-list" id="capList">
+                <p class="empty-note">Captions will show up here, one line at a time. Tap a line to jump to it and fix the words.</p>
+              </div>
+            </div>
+
+            <!-- style -->
+            <div class="panel" data-panel="style" hidden>
+              <div class="field">
+                <span class="label">Preset</span>
+                <div class="presets" id="presets">
+                  <button class="preset active" data-preset="insta" type="button"><span class="p-sample p-insta">Aa</span>Insta Card</button>
+                  <button class="preset" data-preset="india" type="button"><span class="p-sample p-india">Aa</span>India</button>
+                  <button class="preset" data-preset="formal" type="button"><span class="p-sample p-formal">Aa</span>Formal</button>
+                  <button class="preset" data-preset="choice" type="button"><span class="p-sample p-choice">Aa</span>Choice</button>
+                  <button class="preset" data-preset="redink" type="button"><span class="p-sample p-redink">Aa</span>Red Ink</button>
+                  <button class="preset" data-preset="white" type="button"><span class="p-sample p-white">Aa</span>White</button>
+                  <button class="preset" data-preset="purple" type="button"><span class="p-sample p-purple">Aa</span>Purple</button>
+                  <button class="preset" data-preset="glow" type="button"><span class="p-sample p-glow">Aa</span>Glow</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="label">Font</span>
+                <select id="fontSel">
+                  <option value="Anton">Anton</option>
+                  <option value="Bebas Neue">Bebas Neue</option>
+                  <option value="Archivo Black">Archivo Black</option>
+                  <option value="Poppins">Poppins</option>
+                  <option value="Bricolage Grotesque">Bricolage Grotesque</option>
+                  <option value="Playfair Display">Playfair Display</option>
+                  <option value="Instrument Sans">Instrument Sans</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <span class="label">Size <b id="sizeVal">7.4</b></span>
+                <input id="sizeRange" type="range" min="40" max="120" value="74">
+              </div>
+
+              <div class="field">
+                <span class="label">Position</span>
+                <div class="seg" id="posSeg">
+                  <button data-pos="0.5" type="button">Middle</button>
+                  <button data-pos="0.78" class="active" type="button">Lower</button>
+                  <button data-pos="0.9" type="button">Bottom</button>
+                </div>
+              </div>
+
+              <div class="field two">
+                <label class="color-field">Text <input id="colorText" type="color" value="#ffffff"></label>
+                <label class="color-field">Highlight <input id="colorHi" type="color" value="#c6ff4f"></label>
+              </div>
+
+              <div class="field two">
+                <label class="switch"><input id="upperChk" type="checkbox" checked><span>UPPERCASE</span></label>
+                <label class="switch"><input id="shadowChk" type="checkbox" checked><span>Shadow</span></label>
+              </div>
+
+              <div class="field">
+                <span class="label">Words per line <b id="wplVal">4</b></span>
+                <input id="wplRange" type="range" min="2" max="8" value="4">
+              </div>
+            </div>
+
+            <!-- export -->
+            <div class="panel" data-panel="export" hidden>
+              <button id="exportVideo" class="btn full" type="button">Download captioned video</button>
+              <p class="tiny">Renders in real time, so a 60 second clip takes about 60 seconds. Keep this tab open.</p>
+              <div class="hr"></div>
+              <button id="exportSrt" class="btn ghost full" type="button">Download .srt subtitles</button>
+              <button id="copyText" class="btn ghost full" type="button">Copy caption text</button>
+              <div class="hr"></div>
+              <p class="tiny" id="exportStatus">Nothing exported yet.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW ================= -->
+  <section id="how" class="how">
+    <div class="section-head">
+      <h2>Three steps, no timeline dragging</h2>
+      <p>Most caption tools ask you to time every word by hand. This one does the timing for you.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <span class="step-n">01</span>
+        <h3>Drop the clip</h3>
+        <p>Straight from your phone gallery or your laptop. The file never leaves the tab, so long clips do not eat your data twice.</p>
+      </article>
+      <article class="step">
+        <span class="step-n">02</span>
+        <h3>Press generate</h3>
+        <p>The speech model runs inside the browser. It writes the lines, times every word and breaks them into short caption bursts.</p>
+      </article>
+      <article class="step">
+        <span class="step-n">03</span>
+        <h3>Style and export</h3>
+        <p>Pick a look, fix any word you want, then download the captioned video or an .srt for YouTube and Instagram.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section id="features" class="features">
+    <div class="section-head">
+      <h2>What it does</h2>
+    </div>
+    <div class="feat-grid">
+      <article class="feat wide">
+        <h3>Nothing is uploaded</h3>
+        <p>Your video is decoded and transcribed on your own device. There is no server holding your footage and no account to create. Close the tab and it is gone.</p>
+        <div class="feat-badge">on-device</div>
+      </article>
+      <article class="feat">
+        <h3>Word by word, on the beat</h3>
+        <p>Every word has its own start and end, so the line builds as it is spoken and the word you are saying is the one that pops.</p>
+      </article>
+      <article class="feat">
+        <h3>English is solid, Hindi is next</h3>
+        <p>English clips come out clean today. Hindi and Hinglish need a bigger speech model than a phone should download, so that is the next thing to fix.</p>
+      </article>
+      <article class="feat">
+        <h3>Eight ready looks</h3>
+        <p>Insta Card, India, Formal, Choice, Red Ink, White, Purple and Glow. Word-by-word reveal, the spoken word carrying the emphasis. Change the font, size, colours and position if you want your own.</p>
+      </article>
+      <article class="feat">
+        <h3>Video or .srt</h3>
+        <p>Burn the captions into the clip, or take the subtitle file and drop it into any editor you already use.</p>
+      </article>
+      <article class="feat full">
+        <h3>Fix one word, not the whole file</h3>
+        <p>Every line is editable. Tap a line to jump there in the video, retype it, and the timing stretches to fit. No re-render, no re-upload.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq" class="faq">
+    <div class="section-head">
+      <h2>Questions</h2>
+    </div>
+    <div class="qa">
+      <details open>
+        <summary>Is my video uploaded anywhere?</summary>
+        <p>No. The video stays in your browser tab and the speech model runs on your device. The only thing downloaded is the model itself, once.</p>
+      </details>
+      <details>
+        <summary>Why does the first generate take longer?</summary>
+        <p>The speech model is about 40 MB and downloads on first use. After that your browser caches it, so the next clip starts almost instantly.</p>
+      </details>
+      <details>
+        <summary>Which browser should I use?</summary>
+        <p>Chrome or Edge on desktop, Chrome on Android. Safari works but is slower. On iPhone, iOS 17 or newer is best.</p>
+      </details>
+      <details>
+        <summary>What comes out of the export?</summary>
+        <p>An MP4 where the browser supports it, otherwise a WebM. Both play everywhere that matters for reels. The .srt option is plain text and opens anywhere.</p>
+      </details>
+      <details>
+        <summary>Does it work for Hindi?</summary>
+        <p>Not well yet. The small speech model that fits in a browser handles English cleanly, but on Hindi audio it gets words wrong. A bigger model fixes the accuracy and costs a much longer download and slower runs, so I would rather say that plainly than ship bad Hindi captions.</p>
+      </details>
+      <details>
+        <summary>Is it really free?</summary>
+        <p>Yes, while it is in beta. No watermark, no credits, no sign in.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="cta-inner">
+      <h2>Your next reel is one drop away.</h2>
+      <p>No login. No watermark. Your clip never leaves your device.</p>
+      <a class="btn" href="#studio">Open the studio</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-brand">
+    <span class="mark small">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 21c3.2 0 3.2-9 6.4-9s3.2 9 6.4 9 3.2-9 6.4-9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+    </span>
+    <span>GreenWave Captions</span>
+  </div>
+  <div class="foot-links">
+    <a href="#studio">Studio</a>
+    <a href="#how">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <p class="foot-note">Part of the GreenWave family of tools. Made in India.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
