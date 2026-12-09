@@ -87,41 +87,6 @@ function setStatus(msg) {
   if (el) el.textContent = msg;
 }
 
-function showError(msg) {
-  const el = document.getElementById('errNote');
-  if (!el) return;
-  el.textContent = msg;
-  el.hidden = false;
-  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-}
-function clearError() {
-  const el = document.getElementById('errNote');
-  if (el) { el.hidden = true; el.textContent = ''; }
-}
-
-function setDownloadProgress(pct) {
-  const bar = document.getElementById('dlBar');
-  const fill = document.getElementById('dlFill');
-  const label = document.getElementById('dlPct');
-  if (!bar) return;
-  if (pct == null) { bar.hidden = true; return; }
-  bar.hidden = false;
-  if (fill) fill.style.width = pct + '%';
-  if (label) label.textContent = pct + '%';
-}
-
-function updateExportState() {
-  const has = Array.isArray(state.lines) && state.lines.length > 0;
-  ['exportVideo', 'exportSrt', 'copyText'].forEach(id => {
-    const b = document.getElementById(id);
-    if (b) b.disabled = !has;
-  });
-  const st = document.getElementById('exportStatus');
-  if (st && !has && /^Nothing exported/.test(st.textContent || '')) {
-    st.textContent = 'Generate captions first, then the download buttons switch on.';
-  }
-}
-
 /* ------------------------------------------------------------ renderer */
 /** Draw one caption line onto a 2d context sized W x H. t = current time. */
 function drawCaption(ctx, W, H, line, style, t) {
@@ -379,7 +344,6 @@ async function loadVideoSrc(src, name, isBlobUrl) {
   state.duration = v.duration || 0;
   state.vw = v.videoWidth || 720;
   state.vh = v.videoHeight || 1280;
-  clearError();
   els.startCard.hidden = true;
   els.editor.hidden = false;
   els.stage.classList.toggle('vertical', state.vh > state.vw * 1.05);
@@ -408,7 +372,6 @@ async function loadFile(file) {
     els.transcribeBtn.disabled = false;
   } catch (e) {
     setStatus(e.message);
-    showError(e.message + ' Try a different clip (MP4 or MOV works best).');
   }
 }
 
@@ -432,10 +395,8 @@ async function getASR(onProgress) {
     const model = 'onnx-community/whisper-tiny';
     const progress = p => {
       if (p && p.status === 'progress' && p.total) {
-        const pct = Math.max(0, Math.min(100, Math.round(p.progress || 0)));
-        setStatus(`Downloading the speech model... ${pct}% (about 40 MB, once)`);
-        setDownloadProgress(pct);
-        if (els.transcribeBtn) els.transcribeBtn.textContent = `Downloading model ${pct}%`;
+        const pct = Math.round(p.progress || 0);
+        setStatus(`Downloading the speech model... ${pct}%`);
       }
       if (onProgress) onProgress(p);
     };
@@ -447,8 +408,6 @@ async function getASR(onProgress) {
     }
   } finally {
     state.asrLoading = false;
-    setDownloadProgress(null);
-    if (els.transcribeBtn && els.transcribeBtn.disabled) els.transcribeBtn.textContent = 'Generate captions';
   }
   return state.asr;
 }
@@ -572,7 +531,6 @@ async function runTranscribe() {
 
 /* -------------------------------------------------------------- caption list */
 function renderCaptionList() {
-  updateExportState();
   const list = els.capList;
   list.innerHTML = '';
   els.capCount.textContent = state.lines.length
@@ -793,8 +751,7 @@ function wire() {
       try {
         await loadVideoSrc('sample.mp4', 'sample', false);
       } catch (err) {
-        setStatus('The sample clip could not be loaded.');
-        showError('The sample clip did not load. Drop your own clip above and it will work the same way.');
+        setStatus('The sample clip is not available right now. Drop your own clip to try it.', 'error');
         return;
       }
       els.transcribeBtn.disabled = false;
@@ -890,10 +847,6 @@ function wire() {
 
   // export
   els.exportVideo.addEventListener('click', exportVideo);
-  els.video.addEventListener('error', () => {
-    if (!els.editor.hidden) showError('This clip stopped playing. The file may have moved or failed to load - drop it again.');
-  });
-  updateExportState();
   els.exportSrt.addEventListener('click', () => {
     if (!state.lines.length) { els.exportStatus.textContent = 'Add or generate captions first.'; return; }
     const name = (els.editor.dataset.name || 'clip').replace(/\.[^.]+$/, '');
