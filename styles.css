@@ -298,9 +298,23 @@ input[type=color]{width:32px;height:24px;border:0;background:transparent;padding
 .p-neon{font-family:Poppins,sans-serif;color:var(--lime);text-shadow:0 0 8px rgba(198,255,79,.8)}
 .p-bold{font-family:Anton,sans-serif;color:#0d1206;background:var(--lime);padding:1px 4px;border-radius:3px}
 .p-soft{font-family:"Instrument Sans",sans-serif;color:#fff;opacity:.85}
-.switch{display:flex;align-items:center;gap:.45rem;font-size:.78rem;color:var(--muted);background:#161d13;
-  border:1px solid var(--line);border-radius:9px;padding:.45rem .55rem;cursor:pointer}
-.switch input{accent-color:var(--lime);width:15px;height:15px}
+.switch{display:flex;align-items:center;gap:.45rem;font-size:.78rem;color:#8b9781;background:#12180f;
+  border:1px solid #2b3625;border-radius:9px;padding:.45rem .55rem;cursor:pointer;
+  transition:border-color .15s ease,background .15s ease,color .15s ease}
+.switch input{accent-color:#5d6b54;width:15px;height:15px;cursor:pointer}
+.switch span{color:#8b9781;transition:color .15s ease}
+.switch:has(input:checked){border-color:var(--lime);background:rgba(198,255,79,.13);color:#eaf6d6}
+.switch:has(input:checked) span{color:#eaf6d6;font-weight:600}
+.switch:has(input:checked) input{accent-color:var(--lime)}
+.switch:hover{border-color:#41542f}
+.switch:has(input:checked):hover{border-color:var(--lime)}
+
+.prep-note{margin:.9rem 0 0;font-size:.8rem;line-height:1.55;color:#c2ccb8;
+  background:rgba(198,255,79,.07);border:1px solid rgba(198,255,79,.28);
+  border-radius:10px;padding:.6rem .75rem}
+.prep-note b{color:var(--lime);font-weight:700}
+.start-card .prep-note{grid-column:1/-1;margin-top:0}
+.panel .prep-note{margin-top:.7rem}
 .seg{display:flex;background:#161d13;border:1px solid var(--line);border-radius:9px;overflow:hidden}
 .seg button{flex:1;background:transparent;border:0;color:var(--muted);font-family:var(--body);font-size:.78rem;
   padding:.45rem .2rem;cursor:pointer}
