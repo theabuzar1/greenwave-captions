@@ -92,11 +92,12 @@
           </span>
           <strong>Drop a clip here</strong>
           <span class="drop-sub">MP4, MOV or WebM. Under 3 minutes is quickest.</span>
+          <span class="drop-note">English captions only for now - Hindi is still in the works.</span>
           <span class="btn">Choose video</span>
         </label>
         <div class="start-side">
           <button class="btn ghost full" id="sampleBtn" type="button">Try the sample clip</button>
-          <p class="tiny">11 seconds of speech, no file needed. Good for seeing how the captions land.</p>
+          <p class="tiny">18 seconds of speech, no file needed. Good for seeing how the captions land.</p>
           <ul class="mini">
             <li>Word-by-word timing</li>
             <li>8 caption styles</li>
@@ -104,6 +105,7 @@
           </ul>
         </div>
         <p class="prep-note"><b>First run downloads a speech model.</b> About 40 MB, once, then it stays cached in your browser. On mobile data that is a real chunk of your plan, so do the first "Generate captions" on Wi-Fi.</p>
+        <p class="err-note" id="errNote" role="alert" hidden></p>
       </div>
 
       <!-- editor -->
@@ -127,7 +129,7 @@
           <div class="timeline" id="timeline" aria-label="Caption timeline"></div>
 
           <div class="stage-actions">
-            <button id="transcribeBtn" class="btn" type="button">Generate captions</button>
+            <button id="transcribeBtn" class="btn" type="button" disabled>Generate captions</button>
             <label class="lang-pick">Language
               <select id="lang">
                 <option value="auto">Auto</option>
@@ -137,6 +139,7 @@
             </label>
             <button id="newBtn" class="btn ghost small" type="button">New clip</button>
           </div>
+          <div class="dl-bar" id="dlBar" hidden><i id="dlFill"></i><span id="dlPct">0%</span></div>
           <p class="hint" id="hint">Tip: the first generate downloads the speech model once (about 40 MB) and then it stays cached. Do that first run on Wi-Fi if you are on mobile data.</p>
         </div>
 
@@ -220,13 +223,13 @@
 
             <!-- export -->
             <div class="panel" data-panel="export" hidden>
-              <button id="exportVideo" class="btn full" type="button">Download captioned video</button>
+              <button id="exportVideo" class="btn full" type="button" disabled>Download captioned video</button>
               <p class="prep-note"><b>Keep this tab open.</b> Export runs in real time, so a 60 second clip takes about 60 seconds. If you close the tab or switch apps mid-export, it stops and you have to start again.</p>
               <div class="hr"></div>
-              <button id="exportSrt" class="btn ghost full" type="button">Download .srt subtitles</button>
-              <button id="copyText" class="btn ghost full" type="button">Copy caption text</button>
+              <button id="exportSrt" class="btn ghost full" type="button" disabled>Download .srt subtitles</button>
+              <button id="copyText" class="btn ghost full" type="button" disabled>Copy caption text</button>
               <div class="hr"></div>
-              <p class="tiny" id="exportStatus">Nothing exported yet.</p>
+              <p class="tiny" id="exportStatus">Generate captions first, then the download buttons switch on.</p>
             </div>
           </div>
         </aside>
