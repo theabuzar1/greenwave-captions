@@ -263,14 +263,16 @@ function startHero() {
   size();
   addEventListener('resize', size);
 
-  function frame() {
-    const t = video.currentTime % 10.4;
+  const t0 = performance.now();
+  function frame(now) {
+    const live = video.readyState >= 2 && video.videoWidth > 0 && !video.paused && video.currentTime > 0;
+    const t = (live ? video.currentTime : (now - t0) / 1000) % 10.4;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     const line = HERO_LINES.find(l => t >= l.start && t < l.end);
     if (line) drawCaption(ctx, canvas.width, canvas.height, line, style, t);
     requestAnimationFrame(frame);
   }
-  frame();
+  requestAnimationFrame(frame);
   video.play().catch(() => {});
 }
 
