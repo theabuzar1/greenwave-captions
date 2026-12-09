@@ -103,6 +103,7 @@
             <li>Video + .srt export</li>
           </ul>
         </div>
+        <p class="prep-note"><b>First run downloads a speech model.</b> About 40 MB, once, then it stays cached in your browser. On mobile data that is a real chunk of your plan, so do the first "Generate captions" on Wi-Fi.</p>
       </div>
 
       <!-- editor -->
@@ -136,7 +137,7 @@
             </label>
             <button id="newBtn" class="btn ghost small" type="button">New clip</button>
           </div>
-          <p class="hint" id="hint">Tip: the first generate downloads the speech model once (about 40 MB), then it is cached.</p>
+          <p class="hint" id="hint">Tip: the first generate downloads the speech model once (about 40 MB) and then it stays cached. Do that first run on Wi-Fi if you are on mobile data.</p>
         </div>
 
         <aside class="side">
@@ -220,7 +221,7 @@
             <!-- export -->
             <div class="panel" data-panel="export" hidden>
               <button id="exportVideo" class="btn full" type="button">Download captioned video</button>
-              <p class="tiny">Renders in real time, so a 60 second clip takes about 60 seconds. Keep this tab open.</p>
+              <p class="prep-note"><b>Keep this tab open.</b> Export runs in real time, so a 60 second clip takes about 60 seconds. If you close the tab or switch apps mid-export, it stops and you have to start again.</p>
               <div class="hr"></div>
               <button id="exportSrt" class="btn ghost full" type="button">Download .srt subtitles</button>
               <button id="copyText" class="btn ghost full" type="button">Copy caption text</button>
