@@ -241,6 +241,19 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:2px solid #0b0
 .stage-actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 .lang-pick{display:flex;align-items:center;gap:.4rem;font-size:.8rem;color:var(--muted)}
 .hint{font-size:.76rem;color:#7d8b74}
+.drop-note{font-size:.78rem;color:#9fb08f;margin-top:.15rem}
+.err-note{margin:.9rem 0 0;font-size:.85rem;line-height:1.5;color:#ffd9d0;background:rgba(255,107,79,.12);
+  border:1px solid rgba(255,107,79,.5);border-radius:10px;padding:.65rem .8rem}
+.dl-bar{position:relative;height:22px;margin:.55rem 0 .1rem;border-radius:999px;background:#161d13;
+  border:1px solid var(--line);overflow:hidden}
+.dl-bar i{display:block;height:100%;width:0%;background:var(--lime);transition:width .25s ease}
+.dl-bar span{position:absolute;inset:0;display:grid;place-items:center;font-size:.72rem;font-weight:700;color:#0d1206;mix-blend-mode:luminosity}
+.btn:disabled,.mini-btn:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.6)}
+@media(max-width:640px){
+  .btn,.mini-btn,.switch,.tab,.seg button,.preset{min-height:44px}
+  .stage-actions .btn{min-height:48px}
+  .color-field{min-height:44px}
+}
 
 .side{display:flex;flex-direction:column;min-width:0;background:#121811;border:1px solid var(--line-soft);border-radius:16px;overflow:hidden}
 .tabs{display:flex;border-bottom:1px solid var(--line-soft);background:#0f1410}
